@@ -51,3 +51,6 @@ Una demostración en vivo del navegador del cliente muestra cómo funciona el si
 - Sitio: https://mortups.com.ar
 - WhatsApp: +54 9 2634 279451
 - Fundación: Lautaro Mortarotti, Mendoza, Argentina.
+
+## Socios
+- https://mortups.com.ar/socios/ — programa de recomendación para contadores: 15% de comisión o 15% de descuento para el cliente.
