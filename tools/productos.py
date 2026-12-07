@@ -138,7 +138,9 @@ def price_line(p):
 
 def ctas(p, origen, big=False):
     if p["estado"] == "disponible":
-        b = f'<a class="btn" href="{wa("Hola, quiero comprar: " + p["nombre"] + " (" + origen + ")")}" rel="noopener">{ico("chat")}Comprar por WhatsApp</a>'
+        b = f'<a class="btn{" l" if p.get("hotmart") else ""}" href="{wa("Hola, quiero comprar: " + p["nombre"] + " (" + origen + ")")}" rel="noopener">{ico("chat")}Comprar por WhatsApp</a>'
+        if p.get("hotmart"):  # pago con tarjeta y descarga inmediata; WhatsApp queda de alternativa
+            b = f'<a class="btn" href="{e(p["hotmart"])}" rel="noopener">{ico("card")}Comprar y descargar ya</a>' + b
         if p.get("mp"):
             b += f'<a class="btn l" href="{e(p["mp"])}" rel="noopener">{ico("card")}Pagar con Mercado Pago</a>'
         return b
@@ -247,7 +249,7 @@ for p in PRODS:
 {fig}
 </div></section>
 <section><div class="w pp-grid"><div><h2>Qué incluye</h2><ul class="ck">{inc}</ul></div>
-{idx}<div><h2>Cómo lo recibís</h2><p>{e(p.get("entrega") or ENTREGA[t])}</p></div></div></section>
+{idx}<div><h2>Cómo lo recibís</h2><p>{e(p.get("entrega") or ("Pagás con tarjeta en Hotmart y descargás el archivo .xlsx al instante (Excel y Google Sheets). Si preferís otro medio de pago, escribinos por WhatsApp." if p.get("hotmart") else ENTREGA[t]))}</p></div></div></section>
 {rel_html}
 <section class="cta"><div class="w"><h2>¿Tenés dudas sobre este producto?</h2><p>Escribinos y te contamos cómo se usa antes de comprarlo.</p><div class="actions"><a class="btn" href="{wa("Hola, tengo una consulta sobre: " + p["nombre"] + " (producto-" + p["slug"] + "-cta)")}" rel="noopener">{ico("chat")}Escribir por WhatsApp</a></div><div class="rel"><a href="/productos-digitales/">Ver todos los productos</a>{rubro_rel}<a href="/#paquetes">Paquetes y precios</a></div></div></section>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
