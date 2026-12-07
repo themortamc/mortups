@@ -4,9 +4,18 @@ const GRAPH = 'v23.0';
 const J = { 'content-type': 'application/json' };
 const s = (v, n) => String(v || '').slice(0, n);
 
+// Productos con link de Mercado Pago y de Hotmart: Argentina ve Mercado Pago (sin recargo de compra al exterior), el resto Hotmart.
+export async function pagoPorPais(req, env) {
+  const res = await env.ASSETS.fetch(req);
+  if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const quitar = (req.cf && req.cf.country) === 'AR' ? 'ext' : 'ar';
+  return new HTMLRewriter().on(`[data-pago="${quitar}"]`, { element: el => el.remove() }).transform(res);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
+    if (u.pathname.startsWith('/productos-digitales/')) return pagoPorPais(req, env);
     if (u.pathname !== '/api/track') return new Response('Not found', { status: 404 });
     if (req.method !== 'POST') return new Response(null, { status: 405 });
     const o = req.headers.get('origin');

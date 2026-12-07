@@ -138,13 +138,25 @@ def price_line(p):
 
 def ctas(p, origen, big=False):
     if p["estado"] == "disponible":
-        b = f'<a class="btn{" l" if p.get("hotmart") else ""}" href="{wa("Hola, quiero comprar: " + p["nombre"] + " (" + origen + ")")}" rel="noopener">{ico("chat")}Comprar por WhatsApp</a>'
-        if p.get("hotmart"):  # pago con tarjeta y descarga inmediata; WhatsApp queda de alternativa
-            b = f'<a class="btn" href="{e(p["hotmart"])}" rel="noopener">{ico("card")}Comprar y descargar ya</a>' + b
-        if p.get("mp"):
-            b += f'<a class="btn l" href="{e(p["mp"])}" rel="noopener">{ico("card")}Pagar con Mercado Pago</a>'
-        return b
+        h, mp = p.get("hotmart"), p.get("mp")
+        wa_btn = f'<a class="btn{" l" if h or mp else ""}" href="{wa("Hola, quiero comprar: " + p["nombre"] + " (" + origen + ")")}" rel="noopener">{ico("chat")}Comprar por WhatsApp</a>'
+        b = ""
+        # Con los dos links, src/worker.js deja Mercado Pago en Argentina y Hotmart en el resto (data-pago).
+        if mp:
+            b += f'<a class="btn"{" data-pago=\"ar\"" if h else ""} href="{e(mp)}" rel="noopener">{ico("card")}Comprar con Mercado Pago</a>'
+        if h:
+            b += f'<a class="btn"{" data-pago=\"ext\"" if mp else ""} href="{e(h)}" rel="noopener">{ico("card")}Comprar y descargar ya</a>'
+        return b + wa_btn
     return f'<a class="btn{"" if big else " l"}" href="{wa("Hola, quiero anotarme para: " + p["nombre"] + " (" + origen + ")")}" rel="noopener">{ico("bell")}Avisarme cuando esté listo</a>'
+
+def entrega(p, t):
+    if p.get("entrega"):
+        return f'<p>{e(p["entrega"])}</p>'
+    ar = "Pagás con Mercado Pago (saldo, débito, crédito o cuotas) y en el día te mandamos el archivo .xlsx por WhatsApp o mail, listo para Excel y Google Sheets."
+    ext = "Pagás con tarjeta en Hotmart y descargás el archivo .xlsx al instante (Excel y Google Sheets). Si preferís otro medio de pago, escribinos por WhatsApp."
+    if p.get("mp") and p.get("hotmart"):
+        return f'<p data-pago="ar">{ar}</p><p data-pago="ext">{ext}</p>'
+    return f'<p>{e(ar if p.get("mp") else ext if p.get("hotmart") else ENTREGA[t])}</p>'
 
 def label(p):
     return f'{TIPOS[p["tipo"]]} · {RUBROS[p["rubro"]]}'
@@ -249,7 +261,7 @@ for p in PRODS:
 {fig}
 </div></section>
 <section><div class="w pp-grid"><div><h2>Qué incluye</h2><ul class="ck">{inc}</ul></div>
-{idx}<div><h2>Cómo lo recibís</h2><p>{e(p.get("entrega") or ("Pagás con tarjeta en Hotmart y descargás el archivo .xlsx al instante (Excel y Google Sheets). Si preferís otro medio de pago, escribinos por WhatsApp." if p.get("hotmart") else ENTREGA[t]))}</p></div></div></section>
+{idx}<div><h2>Cómo lo recibís</h2>{entrega(p, t)}</div></div></section>
 {rel_html}
 <section class="cta"><div class="w"><h2>¿Tenés dudas sobre este producto?</h2><p>Escribinos y te contamos cómo se usa antes de comprarlo.</p><div class="actions"><a class="btn" href="{wa("Hola, tengo una consulta sobre: " + p["nombre"] + " (producto-" + p["slug"] + "-cta)")}" rel="noopener">{ico("chat")}Escribir por WhatsApp</a></div><div class="rel"><a href="/productos-digitales/">Ver todos los productos</a>{rubro_rel}<a href="/#paquetes">Paquetes y precios</a></div></div></section>"""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
