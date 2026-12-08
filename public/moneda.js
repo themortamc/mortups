@@ -16,7 +16,7 @@
       p[0].nodeValue = cur === 'USD' ? p[1].replace(RE, function (_, d) { return usd(+d.replace(/\./g, ''), rate); }) : p[1];
     });
     [].forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.value === cur)); });
-    sw.querySelector('.cot').textContent = cur === 'USD' ? 'Dólar blue de hoy: $' + rate.toLocaleString('es-AR') : '';
+    sw.querySelector('.cot').textContent = cur === 'USD' ? 'Dólar blue de hoy: $' + rate.toLocaleString('es-AR') + ' (pesos argentinos)' : 'Precios en pesos argentinos';
   }
   function start(rate) {
     var tz = '';
