@@ -761,3 +761,10 @@ html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
 .cart-ft small{font-size:12px;color:var(--ink-3)}
 .hero .cart{color:var(--ink)}
 @media (min-width:961px){.hero .cart{width:290px;left:-40px;bottom:-36px}.cart-list li{padding:7px 0}.cart-tot b{font-size:24px}}
+/* Título en 3 renglones y carrito a la derecha (2026-12-08) */
+@media (min-width:961px){
+.hero .w{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.hero h1{font-size:clamp(38px,3.5vw,52px)}
+.hero .cart{left:auto;right:-14%;bottom:-36px}
+}
+.cart-ft .btn{white-space:nowrap}
