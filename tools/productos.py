@@ -153,7 +153,7 @@ def ctas(p, origen, big=False):
 def entrega(p, t):
     if p.get("entrega"):
         return f'<p>{e(p["entrega"])}</p>'
-    ar = "Pagás con Mercado Pago (saldo, débito, crédito o cuotas) y en el día te mandamos el archivo .xlsx por WhatsApp o mail, listo para Excel y Google Sheets."
+    ar = "Pagás con Mercado Pago (saldo, débito, crédito o cuotas) y descargás el archivo .xlsx al instante, listo para Excel y Google Sheets. El link de descarga te sirve 30 días."
     ext = "Pagás con tarjeta en Hotmart y descargás el archivo .xlsx al instante (Excel y Google Sheets). Si preferís otro medio de pago, escribinos por WhatsApp."
     if p.get("mp") and p.get("hotmart"):
         return f'<p data-pago="ar">{ar}</p><p data-pago="ext">{ext}</p>'
