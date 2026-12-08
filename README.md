@@ -100,6 +100,11 @@ La tienda de `/productos-digitales/` se genera desde `tools/productos.json`. Cad
    ```bash
    npx wrangler secret put META_TOKEN
    npx wrangler secret put TIKTOK_TOKEN
+
+### Venta de planillas con entrega automática (Mercado Pago)
+- `npx wrangler secret put MP_TOKEN` → Access Token de producción de la app mortups.
+- Planillas en el KV `PLANILLAS` (clave = slug): `npx wrangler kv key put --binding PLANILLAS <slug> --path <archivo.xlsx> --remote`. Nunca en el repo.
+- `/api/comprar/<slug>` arma el pago; al volver aprobado, `/api/descarga` entrega el .xlsx (30 días). Sin token cae al link `mp` de `tools/productos.json`. Test: `node tools/test_pago.mjs`.
    ```
    Para pruebas locales usá un archivo `.dev.vars` (ya está en `.gitignore`). Los códigos `META_TEST_CODE` y `TIKTOK_TEST_CODE` permiten ver los eventos en las herramientas de prueba de cada plataforma.
 4. Deploy: automático. El repo está conectado a Cloudflare y cada push a `main` se publica solo.

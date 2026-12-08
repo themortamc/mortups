@@ -1,0 +1,27 @@
+{
+ "ventas-y-caja-diaria": {
+  "nombre": "Planilla de ventas y caja diaria",
+  "precio": 9900,
+  "mp": "https://mpago.la/19wKBXZ"
+ },
+ "control-de-stock": {
+  "nombre": "Control de stock con mínimos",
+  "precio": 11900,
+  "mp": "https://mpago.la/2uAQjQz"
+ },
+ "lista-de-precios": {
+  "nombre": "Lista de precios con ajuste por porcentaje",
+  "precio": 8900,
+  "mp": "https://mpago.la/1yjUpGu"
+ },
+ "cuentas-corrientes-fiado": {
+  "nombre": "Cuentas corrientes de clientes (fiado)",
+  "precio": 11900,
+  "mp": "https://mpago.la/22n8qMR"
+ },
+ "calculadora-de-precios": {
+  "nombre": "Calculadora de precios con comisiones y cuotas",
+  "precio": 7900,
+  "mp": "https://mpago.la/28CCTNS"
+ }
+}

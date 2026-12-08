@@ -3,6 +3,60 @@
 const GRAPH = 'v23.0';
 const J = { 'content-type': 'application/json' };
 const s = (v, n) => String(v || '').slice(0, n);
+import PLANILLAS from './planillas.json' with { type: 'json' };
+
+// Compra con entrega automática: /api/comprar/<slug> arma el pago en Mercado Pago (secreto MP_TOKEN) y, al volver
+// aprobado, /api/descarga?payment_id=… entrega el .xlsx guardado en el KV PLANILLAS. Sin token o si la API falla,
+// cae al link mpago.la de esa planilla (entrega a mano), así la compra nunca se corta.
+const MP = 'https://api.mercadopago.com';
+const DIAS_DESCARGA = 30;
+const WA_AYUDA = 'https://wa.me/5492634279451?text=' + encodeURIComponent('Hola, pagué una planilla y no pude descargarla');
+
+export async function comprar(slug, origin, env) {
+  const p = PLANILLAS[slug];
+  if (!p) return new Response('Not found', { status: 404 });
+  if (env.MP_TOKEN) {
+    try {
+      const r = await fetch(`${MP}/checkout/preferences`, {
+        method: 'POST', headers: { ...J, Authorization: `Bearer ${env.MP_TOKEN}` },
+        body: JSON.stringify({
+          items: [{ id: slug, title: p.nombre, quantity: 1, unit_price: p.precio, currency_id: 'ARS' }],
+          external_reference: slug, statement_descriptor: 'MORTUPS',
+          back_urls: { success: `${origin}/api/descarga`, pending: `${origin}/api/descarga`, failure: `${origin}/productos-digitales/${slug}/` },
+          auto_return: 'approved'
+        })
+      });
+      const d = r.ok ? await r.json() : null;
+      if (d && d.init_point) return Response.redirect(d.init_point, 303);
+    } catch { /* cae al link fijo */ }
+  }
+  return Response.redirect(p.mp, 302);
+}
+
+const aviso = (titulo, texto, status) => new Response(
+  `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${titulo} | mortups</title>` +
+  `<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;line-height:1.5"><h1>${titulo}</h1><p>${texto}</p>` +
+  `<p><a href="${WA_AYUDA}">Escribinos por WhatsApp</a> y te la mandamos.</p></body></html>`,
+  { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+
+export async function descarga(u, env, ahora = Date.now()) {
+  const id = u.searchParams.get('payment_id') || u.searchParams.get('collection_id') || '';
+  if (!/^\d{6,20}$/.test(id) || !env.MP_TOKEN) return aviso('No encontramos tu pago', 'Falta el número de pago.', 400);
+  let pago;
+  try {
+    const r = await fetch(`${MP}/v1/payments/${id}`, { headers: { Authorization: `Bearer ${env.MP_TOKEN}` } });
+    pago = r.ok ? await r.json() : null;
+  } catch { pago = null; }
+  const slug = pago && pago.external_reference;
+  if (!pago || !PLANILLAS[slug]) return aviso('No encontramos tu pago', 'No pudimos confirmar el pago con Mercado Pago.', 404);
+  if (pago.status !== 'approved') return aviso('Tu pago está en proceso', 'Cuando Mercado Pago lo apruebe, volvé a este mismo link para descargar la planilla.', 202);
+  if (ahora - Date.parse(pago.date_approved) > DIAS_DESCARGA * 864e5) return aviso('El link venció', `La descarga dura ${DIAS_DESCARGA} días.`, 410);
+  const archivo = await env.PLANILLAS.get(slug, 'arrayBuffer');
+  if (!archivo) return aviso('Estamos preparando tu planilla', 'Tu pago está aprobado.', 503);
+  return new Response(archivo, { headers: {
+    'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'content-disposition': `attachment; filename="${slug}.xlsx"`, 'cache-control': 'private, no-store' } });
+}
 
 // Productos con link de Mercado Pago y de Hotmart: Argentina ve Mercado Pago (sin recargo de compra al exterior), el resto Hotmart.
 export async function pagoPorPais(req, env) {
@@ -16,6 +70,8 @@ export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.pathname.startsWith('/productos-digitales/')) return pagoPorPais(req, env);
+    if (u.pathname.startsWith('/api/comprar/')) return comprar(u.pathname.slice(13).replace(/\/$/, ''), u.origin, env);
+    if (u.pathname === '/api/descarga') return descarga(u, env);
     if (u.pathname !== '/api/track') return new Response('Not found', { status: 404 });
     if (req.method !== 'POST') return new Response(null, { status: 405 });
     const o = req.headers.get('origin');

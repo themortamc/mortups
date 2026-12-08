@@ -143,7 +143,8 @@ def ctas(p, origen, big=False):
         b = ""
         # Con los dos links, src/worker.js deja Mercado Pago en Argentina y Hotmart en el resto (data-pago).
         if mp:
-            b += f'<a class="btn"{" data-pago=\"ar\"" if h else ""} href="{e(mp)}" rel="noopener">{ico("card")}Comprar con Mercado Pago</a>'
+            # El worker arma el pago y entrega el .xlsx al volver; si no puede, cae al link mpago.la.
+            b += f'<a class="btn"{" data-pago=\"ar\"" if h else ""} href="/api/comprar/{e(p["slug"])}" rel="nofollow">{ico("card")}Comprar con Mercado Pago</a>'
         if h:
             b += f'<a class="btn"{" data-pago=\"ext\"" if mp else ""} href="{e(h)}" rel="noopener">{ico("card")}Comprar y descargar ya</a>'
         return b + wa_btn
@@ -344,5 +345,9 @@ x = re.sub(r'\s*<url><loc>https://mortups\.com\.ar/productos-digitales/[^<]+/</l
 nuevas = "".join(f"\n  <url><loc>{SITE}{url(p)}</loc><lastmod>{HOY}</lastmod></url>" for p in PRODS)
 x = x.replace("\n</urlset>", nuevas + "\n</urlset>")
 sm.write_text(x, encoding="utf-8")
+
+# ---------- catálogo para el worker (/api/comprar y /api/descarga) ----------
+cat = {p["slug"]: {"nombre": p["nombre"], "precio": p["precio"], "mp": p["mp"]} for p in PRODS if p.get("mp") and p.get("precio")}
+(ROOT / "src" / "planillas.json").write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 print(f"Listo: tienda + {len(PRODS)} páginas de producto + portada + sitemap.")

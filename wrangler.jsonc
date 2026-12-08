@@ -9,6 +9,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/productos-digitales/*"]
   },
+  // Planillas .xlsx que entrega /api/descarga (privado; se cargan con wrangler kv key put --remote). Secreto: MP_TOKEN.
+  "kv_namespaces": [{ "binding": "PLANILLAS", "id": "8f0748f890ae4c9f9cb4361f0cabc631" }],
   "vars": {
     "META_PIXEL_ID": "1706032854474764",
     "TIKTOK_PIXEL_ID": "DBR58OJC77U8DDDMM6RG"
