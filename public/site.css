@@ -781,3 +781,4 @@ html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
 .plan li .ico{margin-top:2px}
 .plan .for{font-size:13px;line-height:1.45;padding-bottom:14px}
 .plan .btn{min-height:46px}
+.plans+.entry{margin-top:24px}
