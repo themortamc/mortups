@@ -5,15 +5,20 @@
   if (!box || !sw) return;
   var KEY = 'mu_moneda', RK = 'mu_blue', RE = /\$\s?(\d{1,3}(?:\.\d{3})+)/g;
   var nodes = [], w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n;
-  while ((n = w.nextNode())) if (RE.test(n.nodeValue)) nodes.push([n, n.nodeValue]);
+  while ((n = w.nextNode())) { RE.lastIndex = 0; if (RE.test(n.nodeValue)) nodes.push(n); }
+  // cada texto con precio pasa a un <span> para poder poner la moneda chica al final
+  nodes = nodes.map(function (t) { var s = document.createElement('span'); t.parentNode.replaceChild(s, t); return [s, t.nodeValue]; });
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function usd(ars, rate) {
     var v = ars / rate;
     v = v >= 100 ? Math.round(v / 5) * 5 : Math.round(v);
-    return 'USD ' + v.toLocaleString('es-AR');
+    return '$' + v.toLocaleString('es-AR');
   }
   function show(cur, rate) {
     nodes.forEach(function (p) {
-      p[0].nodeValue = cur === 'USD' ? p[1].replace(RE, function (_, d) { return usd(+d.replace(/\./g, ''), rate); }) : p[1];
+      p[0].innerHTML = esc(p[1]).replace(RE, function (_, d) {
+        return (cur === 'USD' ? usd(+d.replace(/\./g, ''), rate) : '$' + d) + '<small class="mon"> ' + cur + '</small>';
+      });
     });
     [].forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.value === cur)); });
     sw.querySelector('.cot').textContent = cur === 'USD' ? 'Dólar blue de hoy: $' + rate.toLocaleString('es-AR') + ' (pesos argentinos)' : 'Precios en pesos argentinos';

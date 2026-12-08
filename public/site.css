@@ -788,3 +788,4 @@ html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
 .moneda button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;color:var(--ink-2);background:var(--bg)}
 .moneda button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .moneda .cot{margin-left:10px;font-size:13px;color:var(--ink-3)}
+.mon{font-size:max(.45em,12px);font-weight:600;letter-spacing:.02em;opacity:.7}
