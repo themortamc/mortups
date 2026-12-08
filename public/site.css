@@ -748,3 +748,16 @@ html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
 .page-hero .mini-proof{color:#C7CFDD}
 .page-hero .mini-proof li::before{border-color:var(--gold)}
 #mu-ck a{color:var(--brand-ink)}
+/* Carrito de ejemplo en la portada */
+.cart .order-hd .av{background:var(--gold);color:var(--navy)}
+.cart .order-hd .av .ico{width:18px;height:18px}
+.cart-list{padding:8px 16px 0}
+.cart-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cart-list li span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cart-tot{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px 4px}
+.cart-tot b{font:400 28px/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cart-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 16px}
+.cart-ft .btn{pointer-events:none}
+.cart-ft small{font-size:12px;color:var(--ink-3)}
+.hero .cart{color:var(--ink)}
+@media (min-width:961px){.hero .cart{width:290px;left:-40px;bottom:-36px}.cart-list li{padding:7px 0}.cart-tot b{font-size:24px}}
