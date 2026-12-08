@@ -769,3 +769,4 @@ html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
 }
 .cart-ft .btn{white-space:nowrap}
 @media (min-width:961px){.hero{padding-top:clamp(56px,5.5vw,104px);padding-bottom:clamp(56px,5.5vw,104px)}}
+@media (min-width:961px){.hero .cart{right:-22%}}
