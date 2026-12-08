@@ -9,7 +9,7 @@
   function apply(t) {
     d.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name=theme-color]');
-    if (m) m.setAttribute('content', t === 'dark' ? '#121016' : '#FFFFFF');
+    if (m) m.setAttribute('content', t === 'dark' ? '#07142A' : '#0A1A33');
     [].forEach.call(document.querySelectorAll('.theme'), function (b) {
       b.setAttribute('aria-pressed', String(t === 'dark'));
       b.setAttribute('aria-label', t === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');

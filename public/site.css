@@ -647,3 +647,104 @@ html[data-theme=dark] #mu-ck button:hover{background:#25212D}
 .hero-proof img{width:64px;height:64px}
 .hero-proof .yo{margin-top:4px}
 }
+
+/* ===== Estilo corporativo (2026-12-08): azul marino, dorado y marfil ===== */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/newsreader-latin.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/instrument-sans-latin.woff2") format("woff2")}
+:root{
+  --navy:#0A1A33;--navy-2:#10264A;--gold:#C9A45C;--gold-2:#E6CC92;
+  --bg:#FBF9F4;--bg-2:#F3EFE5;--bg-3:#E8E1D1;
+  --ink:#0A1A33;--ink-2:#47526A;--ink-3:#5E6A82;
+  --line:rgba(10,26,51,.11);--line-2:rgba(10,26,51,.18);
+  --brand:#0A1A33;--brand-hover:#16305C;--brand-ink:#7C5E22;--brand-tint:#F2EBDB;
+  --serif:"Newsreader",Georgia,serif;
+  --r-sm:4px;--r:6px;--r-lg:10px;--r-xl:14px;
+  --dark-bg:radial-gradient(70% 90% at 85% 10%,rgba(201,164,92,.24),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px),var(--navy);
+}
+body{font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+::selection{background:var(--gold);color:var(--navy)}
+:focus-visible{outline-color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+h3{font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(42px,5.4vw,76px);line-height:1.02}
+h2{font-size:clamp(34px,4.2vw,56px);line-height:1.06}
+.price,.bx .fig,.pp-price{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.logo{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+.logo b{font-weight:500;color:var(--gold)}
+.btn{border-radius:var(--r-sm);font-weight:600}
+.btn.sm{border-radius:var(--r-sm)}
+.badge{background:var(--gold);color:var(--navy);border-radius:var(--r-sm)}
+section.alt{background:linear-gradient(180deg,var(--bg-2),var(--bg) 85%)}
+.search:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(201,164,92,.3)}
+.cover-brand b{color:var(--gold-2)}
+.appshot-side i:first-child{background:var(--gold)}
+
+/* Bloques oscuros: barra legal, encabezado, portada, cabecera interna, cierre y pie */
+.lb{background:#07142A;border-color:rgba(255,255,255,.08)}
+.lb a{color:#B8C2D6}.lb a:hover{color:#fff}
+.hd{background:rgba(10,26,51,.94);border-color:rgba(255,255,255,.1)}
+.hd .logo{color:#fff}
+.hd .nav a{color:#C7CFDD}.hd .nav a:hover,.hd .nav a[aria-current]{color:#fff;background:rgba(255,255,255,.07)}
+.hd .theme,.hd .menu summary{border-color:rgba(255,255,255,.22);color:#C7CFDD}
+.hd .theme:hover{background:rgba(255,255,255,.07);color:#fff}
+.hd .menu summary{color:#fff}
+.hd .menu .panel{color:var(--ink)}
+.hd .btn,.hero .btn:not(.l),.page-hero .btn:not(.l),.cta .btn:not(.l),.plan.pop .btn{background:var(--gold);color:var(--navy)}
+.hd .btn:hover,.hero .btn:not(.l):hover,.page-hero .btn:not(.l):hover,.cta .btn:not(.l):hover,.plan.pop .btn:hover{background:var(--gold-2)}
+.hero .btn.l,.page-hero .btn.l,.cta .btn.l{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .btn.l:hover,.page-hero .btn.l:hover,.cta .btn.l:hover{background:rgba(255,255,255,.08)}
+
+.hero{position:relative;background:var(--navy);color:#fff;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/todoymas-vidriera.webp) center/cover;opacity:.2;filter:grayscale(.3)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 80% 20%,rgba(201,164,92,.26),transparent 60%),linear-gradient(90deg,var(--navy) 35%,rgba(10,26,51,.6)),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 120px)}
+.hero h1,.page-hero h1,.cta h2{color:#fff}
+.hero h1 em,.page-hero h1 em{color:var(--gold-2)}
+.hero .lead,.page-hero .lead{color:#C7CFDD}
+.hero .facts{border-color:rgba(255,255,255,.14);color:#C7CFDD}
+.hero .facts b{color:#fff}
+.hero .facts .ico{color:var(--gold)}
+.hero-proof{background:rgba(255,255,255,.06);border-color:rgba(201,164,92,.35);backdrop-filter:blur(6px)}
+.hero-proof figcaption,.hero-proof .yo{color:#B8C2D6}
+
+.page-hero{background:var(--dark-bg);color:#fff;border-color:transparent}
+.page-hero .bc,.page-hero .bc a{color:#B8C2D6}.page-hero .bc a:hover{color:#fff}
+.page-hero .bc span{color:#5E6A82}
+.page-hero .fine,.page-hero .shop-meta,.page-hero .pp-rubro,.page-hero p{color:#C7CFDD}
+.page-hero .status{background:rgba(255,255,255,.1);color:#E6EAF1}
+.page-hero .pp-preview figcaption{color:#9AA6BC}
+
+.cta{background:radial-gradient(70% 100% at 50% 0%,rgba(201,164,92,.22),transparent 60%),var(--navy)}
+.cta p,.pg .cta .w>p,.cta .rel a{color:#B8C2D6}
+.cta .fine{color:#8C97AD}
+.ft{background:#07142A;color:#B8C2D6;border-color:transparent}
+.ft .logo,.ft h4{color:#fff}
+.ft-top>div>p,.ft ul a,.ft .fine{color:#9AA6BC}
+.ft ul a:hover{color:#fff}
+.ft .fine{border-color:rgba(255,255,255,.1)}
+
+/* Plan destacado en azul */
+.plan.pop{background:radial-gradient(90% 70% at 100% 0%,rgba(201,164,92,.25),transparent 60%),var(--navy-2);color:#fff;border-color:var(--navy-2)}
+.plan.pop h3{color:#fff}
+.plan.pop .tg,.plan.pop .per,.plan.pop .for,.plan.pop li{color:#C7CFDD}
+.plan.pop ul{border-color:rgba(255,255,255,.14)}
+.plan.pop li .ico{color:var(--gold)}
+.plan.pop .promo{background:rgba(255,255,255,.08);color:#fff}
+
+/* Tema oscuro en la misma paleta */
+html[data-theme=dark]{
+  --bg:#0B1424;--bg-2:#101C31;--bg-3:#18263F;
+  --ink:#EEF1F6;--ink-2:#B8C2D6;--ink-3:#8E9AB0;
+  --line:rgba(238,241,246,.1);--line-2:rgba(238,241,246,.17);
+  --brand:#C9A45C;--brand-hover:#E6CC92;--brand-ink:#E6CC92;--brand-tint:#1B2638;
+}
+html[data-theme=dark] .btn:not(.l){color:var(--navy)}
+html[data-theme=dark] .hd{background:rgba(7,14,26,.94)}
+html[data-theme=dark] .lb,html[data-theme=dark] .ft{background:#060D19}
+html[data-theme=dark] .cta{background:radial-gradient(70% 100% at 50% 0%,rgba(201,164,92,.18),transparent 60%),#0E1A2E}
+html[data-theme=dark] ::selection{background:var(--gold);color:var(--navy)}
+html[data-theme=dark] #mu-ck button.y{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
+.page-hero .order{color:var(--ink)}
+.page-hero .mini-proof{color:#C7CFDD}
+.page-hero .mini-proof li::before{border-color:var(--gold)}
+#mu-ck a{color:var(--brand-ink)}
