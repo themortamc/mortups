@@ -770,3 +770,14 @@ html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
 .cart-ft .btn{white-space:nowrap}
 @media (min-width:961px){.hero{padding-top:clamp(56px,5.5vw,104px);padding-bottom:clamp(56px,5.5vw,104px)}}
 @media (min-width:961px){.hero .cart{right:-22%}}
+/* Planes más compactos: que la tarjeta entera entre en pantalla (2026-12-08) */
+.plan,.plan.pop{padding:24px 24px 22px}
+.plan.pop{padding:23px 23px 21px}
+.plan h3{font-size:21px}
+.plan .tg{font-size:15px;line-height:1.45;margin-top:4px}
+.price{font-size:34px;margin-top:14px}
+.promo{font-size:13px;line-height:1.4;padding:8px 10px;margin-top:10px}
+.plan ul{margin:16px 0;padding-top:16px;gap:7px;font-size:14.5px;line-height:1.45}
+.plan li .ico{margin-top:2px}
+.plan .for{font-size:13px;line-height:1.45;padding-bottom:14px}
+.plan .btn{min-height:46px}
