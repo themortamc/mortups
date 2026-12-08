@@ -13,7 +13,7 @@ const DIAS_DESCARGA = 30;
 const WA_AYUDA = 'https://wa.me/5492634279451?text=' + encodeURIComponent('Hola, pagué una planilla y no pude descargarla');
 
 export async function comprar(slug, origin, env) {
-  const p = PLANILLAS[slug];
+  const p = Object.hasOwn(PLANILLAS, slug) ? PLANILLAS[slug] : null;
   if (!p) return new Response('Not found', { status: 404 });
   if (env.MP_TOKEN) {
     try {
@@ -22,6 +22,8 @@ export async function comprar(slug, origin, env) {
         body: JSON.stringify({
           items: [{ id: slug, title: p.nombre, quantity: 1, unit_price: p.precio, currency_id: 'ARS' }],
           external_reference: slug, statement_descriptor: 'MORTUPS',
+          // Sin efectivo: queda pendiente días y el comprador pierde el link de descarga al volver.
+          payment_methods: { excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }] },
           back_urls: { success: `${origin}/api/descarga`, pending: `${origin}/api/descarga`, failure: `${origin}/productos-digitales/${slug}/` },
           auto_return: 'approved'
         })
@@ -40,17 +42,22 @@ const aviso = (titulo, texto, status) => new Response(
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 
 export async function descarga(u, env, ahora = Date.now()) {
-  const id = u.searchParams.get('payment_id') || u.searchParams.get('collection_id') || '';
-  if (!/^\d{6,20}$/.test(id) || !env.MP_TOKEN) return aviso('No encontramos tu pago', 'Falta el número de pago.', 400);
+  const id = [u.searchParams.get('payment_id'), u.searchParams.get('collection_id')].find(v => /^\d{6,20}$/.test(v || '')) || '';
+  if (!id || !env.MP_TOKEN) return aviso('No encontramos tu pago', 'Falta el número de pago.', 400);
   let pago;
   try {
     const r = await fetch(`${MP}/v1/payments/${id}`, { headers: { Authorization: `Bearer ${env.MP_TOKEN}` } });
     pago = r.ok ? await r.json() : null;
   } catch { pago = null; }
   const slug = pago && pago.external_reference;
-  if (!pago || !PLANILLAS[slug]) return aviso('No encontramos tu pago', 'No pudimos confirmar el pago con Mercado Pago.', 404);
+  const p = pago && Object.hasOwn(PLANILLAS, slug) ? PLANILLAS[slug] : null;
+  if (!p) return aviso('No encontramos tu pago', 'No pudimos confirmar el pago con Mercado Pago.', 404);
   if (pago.status !== 'approved') return aviso('Tu pago está en proceso', 'Cuando Mercado Pago lo apruebe, volvé a este mismo link para descargar la planilla.', 202);
-  if (ahora - Date.parse(pago.date_approved) > DIAS_DESCARGA * 864e5) return aviso('El link venció', `La descarga dura ${DIAS_DESCARGA} días.`, 410);
+  // Pago completo y en pesos: otro cobro de la cuenta con la misma referencia pero más barato no destraba la planilla.
+  if (pago.currency_id !== 'ARS' || !(Number(pago.transaction_amount) >= p.precio) || pago.live_mode === false)
+    return aviso('No encontramos tu pago', 'El pago no corresponde a esta planilla.', 404);
+  const aprobado = Date.parse(pago.date_approved);
+  if (!Number.isFinite(aprobado) || ahora - aprobado > DIAS_DESCARGA * 864e5) return aviso('El link venció', `La descarga dura ${DIAS_DESCARGA} días.`, 410);
   const archivo = await env.PLANILLAS.get(slug, 'arrayBuffer');
   if (!archivo) return aviso('Estamos preparando tu planilla', 'Tu pago está aprobado.', 503);
   return new Response(archivo, { headers: {
