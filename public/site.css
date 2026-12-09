@@ -783,9 +783,6 @@ html[data-theme=dark] #mu-ck a{color:var(--gold-2)}
 .plan .btn{min-height:46px}
 .plans+.entry{margin-top:24px}
 /* Selector de moneda */
-.moneda{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:-24px 0 28px}
-.moneda[hidden]{display:none}
-.moneda button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;color:var(--ink-2);background:var(--bg)}
-.moneda button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.moneda .cot{margin-left:10px;font-size:13px;color:var(--ink-3)}
+.moneda{margin:-24px 0 28px;font-size:14px;color:var(--ink-3)}
+.moneda a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .mon{font-size:max(.45em,12px);font-weight:600;letter-spacing:.02em;opacity:.7}
