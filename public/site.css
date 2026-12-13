@@ -265,6 +265,7 @@ section.alt .dir a:hover{background:var(--bg)}
 .entry .pr{text-align:right}
 .entry .btn{margin-top:12px}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plans.two{grid-template-columns:repeat(2,1fr);max-width:860px;margin-inline:auto}
 .plan{display:flex;flex-direction:column;padding:32px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg)}
 .plan.pop{border:2px solid var(--brand);padding:31px;box-shadow:var(--shadow)}
 .plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:28px}
@@ -281,7 +282,7 @@ section.alt .dir a:hover{background:var(--bg)}
 .plan .for{font-size:14px;color:var(--ink-3);margin-top:auto;padding-bottom:20px}
 .plan .btn{width:100%}
 .note{margin-top:32px;font-size:14px;color:var(--ink-3);max-width:90ch}
-@media (max-width:960px){.plans{grid-template-columns:1fr}.entry{grid-template-columns:1fr}.entry .pr{text-align:left}}
+@media (max-width:960px){.plans,.plans.two{grid-template-columns:1fr}.entry{grid-template-columns:1fr}.entry .pr{text-align:left}}
 
 /* Productos digitales / servicios */
 .grid2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}

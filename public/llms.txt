@@ -9,10 +9,9 @@
 - **Cumplimiento:** Adaptado a leyes de protección de datos de Argentina.
 
 ## Servicios y Precios (Noviembre 2026)
-- **Catálogo online:** $150.000 inicial + $30.000/mes.
 - **Tienda en Tiendanube (recomendado):** $200.000 inicial + $40.000/mes (diseño, hasta 100 productos cargados, pagos, envíos, dominio y píxel de Meta; el plan de Tiendanube se paga aparte).
 - **Tienda a medida:** $350.000 inicial + $70.000/mes (para lo que Tiendanube no resuelve: fiado, revendedores, sincronización con tu sistema).
-- **Mensual:** incluido en Catálogo online, Tienda en Tiendanube y Tienda a medida (hosting, soporte y correcciones); sin permanencia, al darlo de baja el sitio deja de publicarse y se entrega copia del contenido.
+- **Mensual:** incluido en Tienda en Tiendanube y Tienda a medida (hosting, soporte y correcciones); sin permanencia, al darlo de baja el sitio deja de publicarse y se entrega copia del contenido.
 - **Garantía de entrega:** si no publicamos en el plazo acordado desde que tenemos los productos, devolvemos el anticipo.
 - **Referidos:** Si ya sos cliente y pagás un mensual (página o anuncios), por cada negocio que nos recomiendes y contrate cualquier servicio, ese mes no lo pagás.
 - **Administración de anuncios en Meta (Facebook e Instagram):** $90.000/mes + inversión, sin pago inicial ni permanencia; se suma a cualquier tienda o al WhatsApp; funciona mejor con productos desde ~$35.000. Inversión aparte, directo a Meta. https://mortups.com.ar/anuncios-meta/
