@@ -10,14 +10,13 @@
 
 ## Servicios y Precios (Noviembre 2026)
 - **Tu negocio en Google (en 72 hs):** $80.000 (pago único): página con botón de WhatsApp, Perfil de Google optimizado y QR para imprimir.
-- **Catálogo online:** $200.000 inicial + $30.000/mes.
-- **Tienda online:** $550.000 inicial + $60.000/mes (lanzamiento: $450.000 hasta 31/12/2026).
-- **Tienda en Tiendanube:** $300.000 inicial + $40.000/mes (diseño, hasta 100 productos cargados, pagos, envíos, dominio y píxel de Meta; el plan de Tiendanube se paga aparte).
-- **Tienda + anuncios:** $550.000 inicial + $150.000/mes (Tienda online + administración de anuncios en Meta; aplica el lanzamiento de $450.000).
-- **Mensual:** incluido en Catálogo online, Tienda online y Tienda + anuncios (hosting, soporte y correcciones); sin permanencia, al darlo de baja el sitio deja de publicarse y se entrega copia del contenido.
+- **Catálogo online:** $150.000 inicial + $30.000/mes.
+- **Tienda en Tiendanube (recomendado):** $200.000 inicial + $40.000/mes (diseño, hasta 100 productos cargados, pagos, envíos, dominio y píxel de Meta; el plan de Tiendanube se paga aparte).
+- **Tienda a medida:** $350.000 inicial + $70.000/mes (para lo que Tiendanube no resuelve: fiado, revendedores, sincronización con tu sistema).
+- **Mensual:** incluido en Catálogo online, Tienda en Tiendanube y Tienda a medida (hosting, soporte y correcciones); sin permanencia, al darlo de baja el sitio deja de publicarse y se entrega copia del contenido.
 - **Garantía de entrega:** si no publicamos en el plazo acordado desde que tenemos los productos, devolvemos el anticipo.
 - **Referidos:** Si ya sos cliente y pagás un mensual (página o anuncios), por cada negocio que nos recomiendes y contrate cualquier servicio, ese mes no lo pagás.
-- **Administración de anuncios en Meta (Facebook e Instagram):** $90.000/mes, sin pago inicial ni permanencia; primer mes $45.000 para los primeros 3 clientes. Inversión aparte, directo a Meta. https://mortups.com.ar/anuncios-meta/
+- **Administración de anuncios en Meta (Facebook e Instagram):** $90.000/mes + inversión, sin pago inicial ni permanencia; se suma a cualquier tienda o al WhatsApp; funciona mejor con productos desde ~$35.000. Inversión aparte, directo a Meta. https://mortups.com.ar/anuncios-meta/
 
 ## Soluciones por Rubro
 - **Ferreterías:** Buscador por código y medida, listas de precios sincronizadas, pedidos por WhatsApp.
