@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/verify-stop.sh \"node --check src/worker.js\"" }] }
+    ]
+  }
+}
