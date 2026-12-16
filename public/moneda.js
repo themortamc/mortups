@@ -13,7 +13,7 @@
     try { localStorage.setItem('moneda', mon); } catch (_) {}
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { poner(b.dataset.mon); }); });
-  var q = new URLSearchParams(location.search).get('moneda'), guardada = null;
+  var guardada = null;
   try { guardada = localStorage.getItem('moneda'); } catch (_) {}
-  poner(q === 'usd' || q === 'ars' ? q : guardada === 'usd' ? 'usd' : 'ars');
+  poner(guardada === 'usd' ? 'usd' : 'ars');
 })();
