@@ -1,2 +1,4 @@
 /casos /#casos 301
 /casos/ /#casos 301
+/latam /?moneda=usd#paquetes 301
+/latam/ /?moneda=usd#paquetes 301
