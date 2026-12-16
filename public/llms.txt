@@ -33,13 +33,6 @@
 - También: cuentas corrientes de clientes (fiado), calculadora de precios con comisiones de Mercado Pago y cuotas, registro de pedidos por WhatsApp y cuentas a pagar y cobrar con flujo de caja.
 - Precios entre $7.900 y $17.900 (pago único), o un pack de 3 a elección por $24.900. También se combinan varias planillas en un solo archivo (desde $29.900) o se hacen a pedido (desde $39.900). Se compran por WhatsApp. Detalle y precios: https://mortups.com.ar/productos-digitales/
 
-## Demostración Interactiva
-Una demostración en vivo del navegador del cliente muestra cómo funciona el sistema:
-- Búsqueda por código, SKU y descripción
-- Filtro de variantes (talle/color)
-- Generación automática de pedidos a WhatsApp
-- Reportes de ventas y exportación CSV
-
 ## Casos de Éxito
 - **Todo y Más** (Tienda online 236 productos, pago Mercado Pago/Go Cuotas)
 - **Repuestos San Isidro** (Catálogo 30.000 productos, sync gestión)
