@@ -15,6 +15,7 @@ Escribe:
 El encabezado y el pie se copian de public/catalogo-web/index.html, así que
 siempre quedan iguales al resto del sitio.
 """
+import math
 import datetime, html, json, pathlib, re, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -49,6 +50,16 @@ def wa(texto):
     return WA + urllib.parse.quote(texto, safe="")
 def money(n):
     return "$" + f"{n:,}".replace(",", ".")
+def usd(p):
+    """Precio de la versión en inglés: conversión directa a $1.666 por dólar, hacia arriba al ,99. El worker lo ajusta por IPC de EE. UU."""
+    return f"{math.ceil(p['precio'] / USD_ARS) - 0.01:.2f}"
+USD_ARS = 1666
+def en_line(p):
+    if p["tipo"] != "planilla" or p["estado"] != "disponible" or not p.get("precio"):
+        return ""
+    link = p.get("en") or wa("Hi, I want the English version of: " + p["nombre"] + " (producto-en)")
+    return (f'<p class="note" lang="en">English version (US dates and formats): <!--cpi-->USD {usd(p)} · '
+            f'<a href="{e(link)}" rel="noopener">Buy it in English</a></p>')
 def url(p):
     return f"/productos-digitales/{p['slug']}/"
 
@@ -262,7 +273,7 @@ for p in PRODS:
     rubro_rel = f'<a href="/para/{p["rubro"]}/">Soluciones para {e(rub.lower())}</a>' if p["rubro"] != "general" else ""
     body = f"""<section class="page-hero pp"><div class="w"><nav class="bc" aria-label="Ruta"><a href="/">Inicio</a> <span>/</span> <a href="/productos-digitales/">Productos digitales</a> <span>/</span> {e(p["nombre"])}</nav>
 <div class="pp-info"><h1>{e(p["nombre"])}</h1>{rubro_link}<p class="lead">{e(p["resumen"])}</p>
-<div class="pp-buy">{price_line(p)}</div><div class="actions">{ctas(p, "producto-" + p["slug"], big=True)}</div>{nota}<p class="note">¿La querés combinada con otra planilla o adaptada a tu negocio? <a href="/productos-digitales/#a-pedido">También las hacemos a pedido</a>.</p></div>
+<div class="pp-buy">{price_line(p)}</div><div class="actions">{ctas(p, "producto-" + p["slug"], big=True)}</div>{nota}{en_line(p)}<p class="note">¿La querés combinada con otra planilla o adaptada a tu negocio? <a href="/productos-digitales/#a-pedido">También las hacemos a pedido</a>.</p></div>
 {fig}
 </div></section>
 <section><div class="w pp-grid"><div><h2>Qué incluye</h2><ul class="ck">{inc}</ul></div>

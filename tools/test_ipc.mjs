@@ -1,6 +1,6 @@
 // node tools/test_ipc.mjs — ajuste de precios por IPC (src/ipc.js) con la API del INDEC simulada.
 import assert from 'node:assert/strict';
-import { factorDeSerie, ajustar, ajustarTexto, factorIPC, conIPC } from '../src/ipc.js';
+import { factorDeSerie, ajustar, ajustarTexto, factorIPC, conIPC, ajustarUSD, serieBLS, factorCPI } from '../src/ipc.js';
 import { comprar } from '../src/worker.js';
 
 // Factor: último cierre de trimestre sobre diciembre de 2026; sin base o sin trimestre cerrado, 1.
@@ -51,4 +51,22 @@ globalThis.fetch = async (url, op = {}) => {
 };
 await comprar('ventas-y-caja-diaria', 'https://mortups.com.ar', { MP_TOKEN: 't', PLANILLAS: kv(null) });
 assert.equal(pref.items[0].unit_price, 10900);
+
+// USD (planillas en inglés): IPC de EE. UU. del BLS, al ,99 más cercano; la marca desaparece.
+for (const n of [4.99, 5.99, 7.99, 8.99, 10.99, 14.99]) assert.equal(ajustarUSD(n, 1), n.toFixed(2));
+assert.equal(ajustarUSD(7.99, 1.03), '7.99');
+assert.equal(ajustarUSD(7.99, 1.1), '8.99');
+assert.equal(ajustarTexto('<!--ipc-->$11.900 · <!--cpi-->USD 7.99', 1.1, 1.1), '$12.900 · USD 8.99');
+const bls = { Results: { series: [{ data: [
+  { year: '2027', period: 'M03', value: '345.0' }, { year: '2027', period: 'M13', value: '1' },
+  { year: '2026', period: 'M12', value: '300.0' }] }] } };
+assert.deepEqual(serieBLS(bls), [['2027-03-01', 345], ['2026-12-01', 300]]);
+assert.equal(serieBLS({ status: 'REQUEST_NOT_PROCESSED' }), null);
+globalThis.fetch = async () => Response.json(bls);
+assert.equal(await factorCPI({ PLANILLAS: kv(null) }, null, ahora), 1.15);
+assert.equal(kv.puesto.f, 1.15);
+globalThis.fetch = async () => Response.json({ status: 'REQUEST_NOT_PROCESSED' });
+assert.equal(await factorCPI({ PLANILLAS: kv({ f: 1.02, t: 0 }) }, { waitUntil() {} }, ahora), 1.02);
+r = await conIPC(new Response('<p><!--cpi-->USD 7.99</p>', { headers: { 'content-type': 'text/html' } }), 1, 1.1);
+assert.equal(await r.text(), '<p>USD 8.99</p>');
 console.log('ok ipc');
