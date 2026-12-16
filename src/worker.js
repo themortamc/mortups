@@ -4,6 +4,7 @@ const GRAPH = 'v23.0';
 const J = { 'content-type': 'application/json' };
 const s = (v, n) => String(v || '').slice(0, n);
 import PLANILLAS from './planillas.json' with { type: 'json' };
+import { factorIPC, ajustar, conIPC } from './ipc.js';
 
 // Compra con entrega automática: /api/comprar/<slug> arma el pago en Mercado Pago (secreto MP_TOKEN) y, al volver
 // aprobado, /api/descarga?payment_id=… entrega el .xlsx guardado en el KV PLANILLAS. Sin token o si la API falla,
@@ -12,15 +13,16 @@ const MP = 'https://api.mercadopago.com';
 const DIAS_DESCARGA = 30;
 const WA_AYUDA = 'https://wa.me/5492634279451?text=' + encodeURIComponent('Hola, pagué una planilla y no pude descargarla');
 
-export async function comprar(slug, origin, env) {
+export async function comprar(slug, origin, env, ctx) {
   const p = Object.hasOwn(PLANILLAS, slug) ? PLANILLAS[slug] : null;
   if (!p) return new Response('Not found', { status: 404 });
   if (env.MP_TOKEN) {
+    const precio = ajustar(p.precio, await factorIPC(env, ctx));
     try {
       const r = await fetch(`${MP}/checkout/preferences`, {
         method: 'POST', headers: { ...J, Authorization: `Bearer ${env.MP_TOKEN}` },
         body: JSON.stringify({
-          items: [{ id: slug, title: p.nombre, quantity: 1, unit_price: p.precio, currency_id: 'ARS' }],
+          items: [{ id: slug, title: p.nombre, quantity: 1, unit_price: precio, currency_id: 'ARS' }],
           external_reference: slug, statement_descriptor: 'MORTUPS',
           // Sin efectivo: queda pendiente días y el comprador pierde el link de descarga al volver.
           payment_methods: { excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }] },
@@ -32,6 +34,7 @@ export async function comprar(slug, origin, env) {
       if (d && d.init_point) return Response.redirect(d.init_point, 303);
     } catch { /* cae al link fijo */ }
   }
+  // shortcut: el link fijo mpago.la cobra el precio base sin IPC; solo se usa si la API de Mercado Pago falla.
   return Response.redirect(p.mp, 302);
 }
 
@@ -66,8 +69,8 @@ export async function descarga(u, env, ahora = Date.now()) {
 }
 
 // Productos con link de Mercado Pago y de Hotmart: Argentina ve Mercado Pago (sin recargo de compra al exterior), el resto Hotmart.
-export async function pagoPorPais(req, env) {
-  const res = await env.ASSETS.fetch(req);
+export async function pagoPorPais(req, env, ctx) {
+  const res = await conIPC(await env.ASSETS.fetch(req), await factorIPC(env, ctx));
   if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
   const quitar = (req.cf && req.cf.country) === 'AR' ? 'ext' : 'ar';
   return new HTMLRewriter().on(`[data-pago="${quitar}"]`, { element: el => el.remove() }).transform(res);
@@ -76,8 +79,9 @@ export async function pagoPorPais(req, env) {
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
-    if (u.pathname.startsWith('/productos-digitales/')) return pagoPorPais(req, env);
-    if (u.pathname.startsWith('/api/comprar/')) return comprar(u.pathname.slice(13).replace(/\/$/, ''), u.origin, env);
+    if (u.pathname.startsWith('/productos-digitales/')) return pagoPorPais(req, env, ctx);
+    if (u.pathname.startsWith('/api/comprar/')) return comprar(u.pathname.slice(13).replace(/\/$/, ''), u.origin, env, ctx);
+    if (!u.pathname.startsWith('/api/')) return conIPC(await env.ASSETS.fetch(req), await factorIPC(env, ctx));
     if (u.pathname === '/api/descarga') return descarga(u, env);
     if (u.pathname !== '/api/track') return new Response('Not found', { status: 404 });
     if (req.method !== 'POST') return new Response(null, { status: 405 });

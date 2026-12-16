@@ -24,10 +24,10 @@
       "mp": null,
       "destacado": false,
       "nombre": "Pack de 3 planillas a elección",
-      "resumen": "Elegís 3 planillas de la tienda, las que más te sirvan para tu negocio, y pagás $24.900 en vez de comprarlas sueltas.",
+      "resumen": "Elegís 3 planillas de la tienda, las que más te sirvan para tu negocio, y pagás <!--ipc-->$24.900 en vez de comprarlas sueltas.",
       "incluye": [
         "3 planillas a elección de toda la tienda",
-        "Ahorrás hasta $27.800 contra comprarlas por separado",
+        "Ahorrás hasta <!--ipc-->$27.800 contra comprarlas por separado",
         "Ideal: la de tu rubro + la calculadora de precios + fiado o pedidos",
         "Te ayudamos por WhatsApp a dejarlas andando"
       ],
@@ -40,23 +40,23 @@
         "filas": [
           [
             "La de tu rubro",
-            "$14.900",
+            "<!--ipc-->$14.900",
             ""
           ],
           [
             "Calculadora de precios",
-            "$7.900",
+            "<!--ipc-->$7.900",
             ""
           ],
           [
             "Cuentas a pagar y cobrar",
-            "$14.900",
+            "<!--ipc-->$14.900",
             ""
           ],
           [
             "Total",
             "$37.700",
-            "$24.900"
+            "<!--ipc-->$24.900"
           ]
         ]
       }

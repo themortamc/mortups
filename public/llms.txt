@@ -11,10 +11,10 @@
 ## Servicios y Precios (Diciembre 2026)
 Precios de referencia, no finales: cada cliente se analiza por separado y el precio final va en la propuesta.
 
-- **Página web a medida:** $200.000 inicial + $40.000/mes (no solo tiendas: tienda online, catálogo, menú con QR, turnos o página institucional; si vende, buscador y carrito, pedido armado por WhatsApp, Mercado Pago, dominio, panel de precios, píxel de Meta; funciones a medida como fiado, revendedores o sincronización con tu sistema). No incluye sacar fotos ni cargar productos a mano: el cliente entrega las fotos y la lista (Excel, Sheets o exportación de su sistema) y se procesa toda junta. El mensual incluye hosting, soporte y correcciones; sin permanencia, al darlo de baja el sitio deja de publicarse y se entrega copia del contenido.
-- **Página web + anuncios en Meta:** $200.000 inicial + $120.000/mes + inversión (los dos servicios juntos, $10.000/mes menos que por separado; sin permanencia).
+- **Página web a medida:** <!--ipc-->$200.000 inicial + <!--ipc-->$40.000/mes (no solo tiendas: tienda online, catálogo, menú con QR, turnos o página institucional; si vende, buscador y carrito, pedido armado por WhatsApp, Mercado Pago, dominio, panel de precios, píxel de Meta; funciones a medida como fiado, revendedores o sincronización con tu sistema). No incluye sacar fotos ni cargar productos a mano: el cliente entrega las fotos y la lista (Excel, Sheets o exportación de su sistema) y se procesa toda junta. El mensual incluye hosting, soporte y correcciones; sin permanencia, al darlo de baja el sitio deja de publicarse y se entrega copia del contenido.
+- **Página web + anuncios en Meta:** <!--ipc-->$200.000 inicial + <!--ipc-->$120.000/mes + inversión (los dos servicios juntos, <!--ipc-->$10.000/mes menos que por separado; sin permanencia).
 - **Referidos:** Si ya sos cliente y pagás un mensual (página o anuncios), por cada negocio que nos recomiendes y contrate cualquier servicio, ese mes no lo pagás.
-- **Administración de anuncios en Meta (Facebook e Instagram):** $90.000/mes + inversión, sin pago inicial ni permanencia; se suma a cualquier página o al WhatsApp; funciona mejor con productos desde ~$35.000. Inversión aparte, directo a Meta. https://mortups.com.ar/anuncios-meta/
+- **Administración de anuncios en Meta (Facebook e Instagram):** <!--ipc-->$90.000/mes + inversión, sin pago inicial ni permanencia; se suma a cualquier página o al WhatsApp; funciona mejor con productos desde ~<!--ipc-->$35.000. Inversión aparte, directo a Meta. https://mortups.com.ar/anuncios-meta/
 
 ## Soluciones por Rubro
 - **Ferreterías:** Buscador por código y medida, listas de precios sincronizadas, pedidos por WhatsApp.
@@ -32,7 +32,7 @@ Precios de referencia, no finales: cada cliente se analiza por separado y el pre
 - Planillas de Google Sheets y Excel listas para usar, con pago único: ventas y caja diaria, control de stock con mínimos, lista de precios con ajuste por porcentaje y presupuestos con tu logo.
 - Hay una versión pensada para cada rubro: lista de precios para ferretería, stock de repuestos por código y ubicación, costeo de platos, stock por talle y color, caja con comisión por barbero, caja y vencimientos para kioscos, presupuesto de taller, cuotas de gimnasio, agenda de turnos y tablero de ventas y gastos.
 - También: cuentas corrientes de clientes (fiado), calculadora de precios con comisiones de Mercado Pago y cuotas, registro de pedidos por WhatsApp y cuentas a pagar y cobrar con flujo de caja.
-- Precios entre $7.900 y $17.900 (pago único), o un pack de 3 a elección por $24.900. También se combinan varias planillas en un solo archivo (desde $29.900) o se hacen a pedido (desde $39.900). Se compran por WhatsApp. Detalle y precios: https://mortups.com.ar/productos-digitales/
+- Precios entre <!--ipc-->$7.900 y <!--ipc-->$17.900 (pago único), o un pack de 3 a elección por <!--ipc-->$24.900. También se combinan varias planillas en un solo archivo (desde <!--ipc-->$29.900) o se hacen a pedido (desde <!--ipc-->$39.900). Se compran por WhatsApp. Detalle y precios: https://mortups.com.ar/productos-digitales/
 
 ## Casos de Éxito
 - **Todo y Más** (Tienda online 236 productos, pago Mercado Pago/Go Cuotas)
