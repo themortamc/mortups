@@ -1,6 +1,6 @@
 # mortups - Diseño Web y Marketing Online en Argentina
 
-> Sitio comercial de diseño web y marketing online para negocios de Argentina. Ofrecemos catálogos digitales, menús QR y sistemas de pedidos por WhatsApp optimizados para alta conversión.
+> Sitio comercial de diseño web y marketing online para negocios de Argentina. Ofrecemos páginas web a medida (tiendas online, catálogos, menús QR, turnos, páginas institucionales) y administración de anuncios en Meta.
 
 ## Propuesta de Valor
 - **Velocidad extrema:** Sitios estáticos de <0.5 MB (carga instantánea).
